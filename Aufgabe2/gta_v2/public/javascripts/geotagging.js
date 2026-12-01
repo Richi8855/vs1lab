@@ -143,38 +143,62 @@ class MapManager {
 
 
 
+
 /**
  * A function to retrieve the current location and update the page.
  * It is called once the page has been fully loaded.
  */
+
+
+
+ const mapManager = new MapManager();
+ 
 function updateLocation() {
     
     LocationHelper.findLocation((locationHelper) => {
         
-        const lat = locationHelper.latitude;
-        const lon = locationHelper.longitude;
+        var lat = locationHelper.latitude;
+        var lon = locationHelper.longitude;
         document.getElementById("ipt_latitude").value = lat;
         document.getElementById("ipt_longitude").value = lon;
     
         document.getElementById("hidden_latitude").value = lat;
         document.getElementById("hidden_longitude").value = lon;
 
-        const mapManager = new MapManager();
+        
         mapManager.initMap(lat, lon); 
         mapManager.updateMarkers(lat, lon);
 
         const placeholderImg = document.getElementById("mapView"); 
         const placeholderText = document.querySelector("#map span");
 
-        if (placeholderImg) {
-            placeholderImg.remove();
-        }
-        if (placeholderText) {
-            placeholderText.remove();
-        }
+        
+        
+       
     });
 }
+ /*
+
+function updateLocation() {
+    LocationHelper.findLocation((locationHelper) => {
+        document.getElementById("ipt_latitude").value = locationHelper.latitude;
+        document.getElementById("ipt_longitude").value = locationHelper.longitude;
+
+        document.getElementById("hidden_latitude").value = locationHelper.latitude;
+        document.getElementById("hidden_longitude").value = locationHelper.longitude;
+
+        const mapManager = new MapManager();
+
+        mapManager.initMap(helper.latitude, locationHelper.longitude);
+        mapManager.updateMarkers(helper.latitude, locationHelper.longitude);
+
+        document.getElementById("mapView").remove();
+        document.querySelector("#map span").remove();
+    });
+} */ 
 
 
+// Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
-updateLocation});
+    updateLocation();
+});
