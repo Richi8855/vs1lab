@@ -24,9 +24,15 @@ html {
 /* Variables (example: see declaration for "a" below) */
 
 :root {
+<<<<<<< HEAD
   --link-color: #ff06c5ec;
   --background-color: #f5e1f1;
   --border-color: #f756c9;
+=======
+  --link-color: #eeff00;
+  --background-color: #efefef;
+  --border-color: #cdcdcd;
+>>>>>>> origin/master
   --gray-color: #666;
 }
 
@@ -50,7 +56,26 @@ h2 {
 /* ### TODO ### Styles for other HTML elements */
 
 /* ... your code here ... */
+input {
+  padding: 0.5rem;
+  width: 100%;
+}
 
+fieldset {
+  padding: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+}
+
+button {
+  background-color: #9755e2;
+  border: 1px;
+  padding: 0.5rem;
+  width: 100%;
+  cursor: pointer;
+}
 
 /* Grid styles (no changes required) */
 
@@ -112,6 +137,7 @@ h2 {
 
 /* ### TODO ### Styles for Header Component */
 .header {
+<<<<<<< HEAD
  background-color: #f7bddb;
  
 }
@@ -137,18 +163,63 @@ h2 {
 
 .header__navigation{
   text-align: right;
+=======
+
+/* ... your code here ... */
+.header {
+  background-color: #a574dd;
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+>>>>>>> origin/master
 }
 
+.header__image {
+  width: 50px;
+}
+
+}
+
+.header__image {
+
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+
+}
+
+.header__title {
+
+  text-align: center;
+  font-size: 50px;
+
+}
+
+.header__navigation {
+
+  justify-self: end; 
+
+}
 
 /* ### TODO ### Styles for Main Component */
+.main {
 
+<<<<<<< HEAD
 .main {
   padding: 30px;
   flex: 1;
+=======
+/* ... your code here ... */
+.main {
+  padding: 1rem;
+>>>>>>> origin/master
 }
 
+}
 
 /* ### TODO ### Styles for Tagging component */
+<<<<<<< HEAD
 fieldset {
   display: flex;
   flex-direction: column;
@@ -173,10 +244,32 @@ button{
   margin-bottom: 5px;
   margin-top: 3px;
   width: 100%;
+=======
+.tagging {
+
+/* ... your code here ... */
+.tagging label,
+.tagging input,
+.tagging button {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+}
+
+.tagging fieldset {
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+>>>>>>> origin/master
 }
 
 /* ### TODO ### Styles for Discovery component */
+.discovery {
 
+<<<<<<< HEAD
 .discovery__wrapper {
   display: flex;
   width: 100%;
@@ -203,27 +296,73 @@ ul li {
 
 .discovery__search input[type=submit]{
   width: 30%;
+=======
+/* ... your code here ... */
+.discovery input {
+  display: block;
+  margin-bottom: 0.5rem;
+>>>>>>> origin/master
 }
 
+.discovery__results {
+  list-style: none;
+}
+
+.discovery__results li {
+  background-color: #bd9ee0;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: #eeff00;
+}
+
+.discovery__map img {
+  max-width: 100%;
+  display: block;
+}
+
+#discoveryFilterForm {
+  margin-bottom: 1rem;
+}
+
+}
 
 /* ### TODO ### Styles for Footer Component */
+.footer {
 
+<<<<<<< HEAD
 .footer .row{
   align-items: left; 
   padding: 30px;
   background-color: #f7bddb;
 }
 
+=======
+/* ... your code here ... */
+.footer {
+  background-color: #a574dd;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+}
+>>>>>>> origin/master
 
+}
 
 /* ### TODO ### Media Queries */
+.discovery__wrapper {
 
+<<<<<<< HEAD
 
 @media (max-width: 820px) {
+=======
+/* ... your code here ... */
+@media (max-width: 850px) {
+>>>>>>> origin/master
   .row {
     flex-direction: column;
   }
 
+<<<<<<< HEAD
   .col-3,
   .col-4,
   .col-6,
@@ -243,5 +382,9 @@ ul li {
 
   .discovery__wrapper {
     flex-direction: column;
+=======
+  [class*="col-"] {
+    width: 100%;
+>>>>>>> origin/master
   }
 }

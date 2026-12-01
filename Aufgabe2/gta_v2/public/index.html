@@ -1,19 +1,34 @@
 <!DOCTYPE html>
 
 <!-- File origin: VS1LAB A1a -->
+<<<<<<< HEAD
 
 <html lang="en">
 
     <!-- Leaflet CSS and JavaScript (in this order) -->
+=======
+<<<<<<< HEAD
+=======
+<!-- hallo -->
+>>>>>>> origin/master
+
+<html lang="en">
+
+<head>
+        <!-- Leaflet CSS and JavaScript (in this order) -->
+>>>>>>> origin/master
     <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
         crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
+<<<<<<< HEAD
 
 
 <head>
+=======
+>>>>>>> origin/master
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeoTagApp</title>
@@ -29,16 +44,23 @@
         </nav>
     </header>
 
+<<<<<<< HEAD
     <main class="main">
          <div class="row">
 
             <div class="col-3">
 
         <section class="main__tagging tagging" >
+=======
+<<<<<<< HEAD
+    <main class="main row">
+        <section class="main__tagging tagging col-3">
+>>>>>>> origin/master
             <h2>Tagging</h2>
 
             <!-- ############### VS1Lab 1a Form 1 Start -->
             <form id="tag-form" action="/tagging" method="post">
+<<<<<<< HEAD
                 <!-- ... your code here ... -->
                 <fieldset>
                             <legend>tagging form </legend>
@@ -61,13 +83,40 @@
 
             </form>
             </div>
+=======
+
+                <!-- ... your code here ... -->
+                 <fieldset>
+                    <legend>Tagging Form</legend>
+
+                    <label for="latitude">Latitude:</label>
+                    <input type="number" id="latitude" name="latitude" value="49.01379" placeholder="Latitude" readonly>
+
+                    <label for="longitude">Longitude:</label>
+                    <input type="number" id="longitude" name="longitude" value="8.390071" placeholder="Longitude" readonly>
+
+                    <label for="tagName">Tag Name:</label>
+                    <input type="text" id="tagName" name="name" pattern="[A-Za-z]{1,10}" placeholder="HKA" required>
+
+                    <label for="hashtag">Hashtag:</label>
+                    <input type="text" id="hashtag" name="hashtag" pattern="#[A-Za-z]{1,10}" placeholder="#hka">
+
+                    <button type="submit">Submit</button>
+                 </fieldset>
+
+            </form>
+>>>>>>> origin/master
             <!-- ############### VS1Lab 1a Form 1 End -->
 
         </section>
 
+<<<<<<< HEAD
         <div class="col-9">
 
         <section class="main__discovery discovery">
+=======
+        <section class="main__discovery discovery col-9">
+>>>>>>> origin/master
             <h2 class="discovery__title">Discovery</h2>
 
             <!-- ############### VS1Lab 1a Form 2 Start -->
@@ -75,6 +124,7 @@
 
                 <!-- ... your code here ... -->
                  <fieldset>
+<<<<<<< HEAD
                             <legend>discovery</legend>
 
                             <label for="searchterm">search:</label>
@@ -91,12 +141,31 @@
 
             <div class="discovery__wrapper">
                 <div class="discovery__taglist">
+=======
+                    <legend>Discovery Form</legend>
+
+                    <label for="searchTerm">Search:</label>
+                    <input type="text" id="searchTerm" name="searchTerm" placeholder="Europaplatz">
+
+                    <input type="hidden" id="latitudeD" name="latitude" value="49.01379">
+                    <input type="hidden" id="longitudeD" name="longitude" value="8.390071">
+
+                    <button type="submit">Submit</button>
+                 </fieldset>
+
+            </form>
+            <!-- ############### VS1Lab 1a Form 2 End -->
+
+            <div class="discovery__wrapper row">
+                <div class="discovery__taglist col-4">
+>>>>>>> origin/master
                     <ul class="discovery__results" id="discoveryResults">
                         <li>Castle (49.01379, 8.404435) #sight</li>
                         <li>IWI (49.01379, 8.390071) #edu</li>
                     </ul>
                 </div>
 
+<<<<<<< HEAD
                 <div id="map" class="discovery__map">
                     <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
                     <span>Result map</span>
@@ -122,3 +191,147 @@
 </body>
 
 </html>
+=======
+                <div id="map" class="discovery__map col-8">
+                    <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
+                    <span>Result map</span>
+                </div>
+            </div>
+        </section>
+
+=======
+    <main class="main">
+        <div class="row">
+            <section class="main__tagging tagging col-4">
+                <h2>Tagging</h2>
+
+                <!-- ############### VS1Lab 1a Form 1 Start -->
+                <form id="tag-form" action="/tagging" method="post">
+                    <fieldset>
+                        <legend>Add a new GeoTag</legend>
+
+                        <label for="latitude">Latitude:</label>
+                        <input 
+                            type="number" 
+                            id="latitude" 
+                            name="latitude" 
+                            value="48.97004" 
+                            readonly
+                        >
+
+                        <label for="longitude">Longitude:</label>
+                        <input 
+                            type="number" 
+                            id="longitude" 
+                            name="longitude" 
+                            value="8.40216" 
+                            readonly
+                        >
+
+                        <label for="name">Name:</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="e.g. Central Berlin" 
+                            maxlength="10"
+                            required
+                        >
+
+                        <label for="hashtag">Hashtag:</label>
+                        <input 
+                            type="text" 
+                            id="hashtag" 
+                            name="hashtag" 
+                            placeholder="e.g. #ber" 
+                            maxlength="11"
+                            pattern="#[A-Za-z]{1,10}"
+                        >
+
+                        <button type="submit">Add Tag</button>
+
+                    </fieldset>
+
+                </form>
+                <!-- ############### VS1Lab 1a Form 1 End -->
+
+            </section>
+
+            <section class="main__discovery discovery col-8">
+                <h2 class="discovery__title">Discovery</h2>
+
+                <!-- ############### VS1Lab 1a Form 2 Start -->
+                <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
+
+                    <!-- ... your code here ... -->
+                    <fieldset>
+                        <legend>Search</legend>
+
+                        <label for="searchterm">Search term or keywords:</label>
+                        <input 
+                            type="text" 
+                            id="searchterm" 
+                            name="searchterm" 
+                            placeholder="e.g. Berlin" 
+                        >
+
+                        <input
+                            type="hidden"
+                            id="discovery-latitude"
+                            name="latitude"
+                            value="48.97004"
+                        >
+
+                        <input
+                            type="hidden"
+                            id="discovery-longitude"
+                            name="longitude"
+                            value="8.40216"
+                        >
+
+                        <button type="submit">Search</button>
+
+                    </fieldset>
+
+                </form>
+                <!-- ############### VS1Lab 1a Form 2 End -->
+
+                <div class="discovery__wrapper">
+                    <div class="discovery__taglist">
+                        <ul class="discovery__results" id="discoveryResults">
+                            <li>Castle (49.01379, 8.404435) #sight</li>
+                            <li>IWI (49.01379, 8.390071) #edu</li>
+                        </ul>
+                    </div>
+
+                    <div id="map" class="discovery__map">
+                        <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
+                        <span>Result map</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+>>>>>>> origin/master
+    </main>
+
+    <footer class="footer">
+        <span>(c) 2026 HKA_IWI_VSYS</span>
+    </footer>
+<<<<<<< HEAD
+    
+=======
+
+>>>>>>> origin/master
+    <!-- Load JavaScripts
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="./javascripts/geotagging.js"></script>
+</body>
+
+</html>
+
+<!--
+Dies ist ein
+mehrzeiliger Kommentar
+-->
+>>>>>>> origin/master
