@@ -140,6 +140,18 @@ class MapManager {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
+<<<<<<< HEAD
+updateLocation() {
+    findLocation();
+    if (GEOLOCATION_API){
+        coords.latitude = this.#latitude;
+        coords.longitude = this.#longitude;
+
+        updateMarkers(this.#latitude, this.#longitude);
+        initMap(this.#latitude, this.#longitude);
+    }
+    return;
+=======
 function updateLocation() {
 
     LocationHelper.findLocation((location) => {
@@ -165,11 +177,18 @@ function removePlaceholder() {
     document.getElementById("mapView").remove();
     document.querySelector("#map span").remove();
 
+>>>>>>> origin/master
 }
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
+<<<<<<< HEAD
+    alert("Please change the script 'geotagging.js'");
+});
+updateLocation();
+=======
     //alert("Please change the script 'geotagging.js'");
     removePlaceholder();
     updateLocation();
 });
+>>>>>>> origin/master
