@@ -140,8 +140,20 @@ class MapManager {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
+updateLocation() {
+    findLocation();
+    if (GEOLOCATION_API){
+        coords.latitude = this.#latitude;
+        coords.longitude = this.#longitude;
+
+        updateMarkers(this.#latitude, this.#longitude);
+        initMap(this.#latitude, this.#longitude);
+    }
+    return;
+}
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     alert("Please change the script 'geotagging.js'");
 });
+updateLocation();
