@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 
 <!-- File origin: VS1LAB A1a -->
-<!-- hallo -->
 
 <html lang="en">
 
@@ -21,24 +20,33 @@
         </nav>
     </header>
 
-    <main class="main">
-        <div class="row">
-            <section class="main__tagging tagging col-4">
-                <h2>Tagging</h2>
+    <main class="main row">
+        <section class="main__tagging tagging col-3">
+            <h2>Tagging</h2>
 
                 <!-- ############### VS1Lab 1a Form 1 Start -->
                 <form id="tag-form" action="/tagging" method="post">
                     <fieldset>
                         <legend>Add a new GeoTag</legend>
 
-                        <label for="latitude">Latitude:</label>>
-                        <input 
-                            type="number" 
-                            id="latitude" 
-                            name="latitude" 
-                            value="48.97004" 
-                            readonly
-                        >
+                <!-- ... your code here ... -->
+                 <fieldset>
+                    <legend>Tagging Form</legend>
+
+                    <label for="latitude">Latitude:</label>
+                    <input type="number" id="latitude" name="latitude" value="49.01379" placeholder="Latitude" readonly>
+
+                    <label for="longitude">Longitude:</label>
+                    <input type="number" id="longitude" name="longitude" value="8.390071" placeholder="Longitude" readonly>
+
+                    <label for="tagName">Tag Name:</label>
+                    <input type="text" id="tagName" name="name" pattern="[A-Za-z]{1,10}" placeholder="HKA" required>
+
+                    <label for="hashtag">Hashtag:</label>
+                    <input type="text" id="hashtag" name="hashtag" pattern="#[A-Za-z]{1,10}" placeholder="#hka">
+
+                    <button type="submit">Submit</button>
+                 </fieldset>
 
                         <label for="longitude">Longitude:</label>
                         <input 
@@ -59,79 +67,42 @@
                             required
                         >
 
-                        <label for="hashtag">Hashtag:</label>
-                        <input 
-                            type="text" 
-                            id="hashtag" 
-                            name="hashtag" 
-                            placeholder="e.g. #ber" 
-                            maxlength="11"
-                            pattern="#[A-Za-z]{1,10}"
-                        >
+        <section class="main__discovery discovery col-9">
+            <h2 class="discovery__title">Discovery</h2>
 
                         <button type="submit">Add Tag</button>
 
-                    </fieldset>
+                <!-- ... your code here ... -->
+                 <fieldset>
+                    <legend>Discovery Form</legend>
+
+                    <label for="searchTerm">Search:</label>
+                    <input type="text" id="searchTerm" name="searchTerm" placeholder="Europaplatz">
+
+                    <input type="hidden" id="latitudeD" name="latitude" value="49.01379">
+                    <input type="hidden" id="longitudeD" name="longitude" value="8.390071">
+
+                    <button type="submit">Submit</button>
+                 </fieldset>
 
                 </form>
                 <!-- ############### VS1Lab 1a Form 1 End -->
 
-            </section>
-
-            <section class="main__discovery discovery col-8">
-                <h2 class="discovery__title">Discovery</h2>
-
-                <!-- ############### VS1Lab 1a Form 2 Start -->
-                <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
-
-                    <!-- ... your code here ... -->
-                    <fieldset>
-                        <legend>Search</legend>
-
-                        <label for="searchterm">Search term or keywords:</label>
-                        <input 
-                            type="text" 
-                            id="searchterm" 
-                            name="searchterm" 
-                            placeholder="e.g. Berlin" 
-                        >
-
-                        <input
-                            type="hidden"
-                            id="discovery-latitude"
-                            name="latitude"
-                            value="48.97004"
-                        >
-
-                        <input
-                            type="hidden"
-                            id="discovery-longitude"
-                            name="longitude"
-                            value="8.40216"
-                        >
-
-                        <button type="submit">Search</button>
-
-                    </fieldset>
-
-                </form>
-                <!-- ############### VS1Lab 1a Form 2 End -->
-
-                <div class="discovery__wrapper">
-                    <div class="discovery__taglist">
-                        <ul class="discovery__results" id="discoveryResults">
-                            <li>Castle (49.01379, 8.404435) #sight</li>
-                            <li>IWI (49.01379, 8.390071) #edu</li>
-                        </ul>
-                    </div>
-
-                    <div id="map" class="discovery__map">
-                        <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
-                        <span>Result map</span>
-                    </div>
+            <div class="discovery__wrapper row">
+                <div class="discovery__taglist col-4">
+                    <ul class="discovery__results" id="discoveryResults">
+                        <li>Castle (49.01379, 8.404435) #sight</li>
+                        <li>IWI (49.01379, 8.390071) #edu</li>
+                    </ul>
                 </div>
-            </section>
-        </div>
+
+                <div id="map" class="discovery__map col-8">
+                    <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
+                    <span>Result map</span>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">
