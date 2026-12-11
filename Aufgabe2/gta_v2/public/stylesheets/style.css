@@ -7,13 +7,6 @@
 */
 
 /* Global styling */
-<<<<<<< HEAD
-#map { 
-   height: 500px;
- }
-
-=======
->>>>>>> origin/master
 
 html {
   box-sizing: border-box;
@@ -31,13 +24,8 @@ html {
 /* Variables (example: see declaration for "a" below) */
 
 :root {
-<<<<<<< HEAD
   --link-color: #eeff00;
-  --background-color: #c71f1f;
-=======
-  --link-color: #00B7FF;
   --background-color: #efefef;
->>>>>>> origin/master
   --border-color: #cdcdcd;
   --gray-color: #666;
 }
@@ -60,7 +48,6 @@ a {
 
 /* ... your code here ... */
 input {
-<<<<<<< HEAD
   padding: 0.5rem;
   width: 100%;
 }
@@ -75,37 +62,11 @@ h2 {
 
 button {
   background-color: #9755e2;
-  color: #efefef;
   border: 1px;
   padding: 0.5rem;
   width: 100%;
   cursor: pointer;
 }
-=======
-
-  width: 40%;
-  padding: 12px;
-  font-size: 16px;
-
-}
-
-.discovery__results {
-
-  list-style: none;
-  padding: 0;
-
-}
-
-.discovery__results li {
-
-  background-color: lightblue;
-  padding: 16px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-
-}
-
->>>>>>> origin/master
 
 /* Grid styles (no changes required) */
 
@@ -166,7 +127,6 @@ button {
 
 
 /* ### TODO ### Styles for Header Component */
-<<<<<<< HEAD
 
 /* ... your code here ... */
 .header {
@@ -214,7 +174,7 @@ button {
 }
 
 .discovery__results li {
-  background-color: #ae81e0;
+  background-color: #9755e2;
   padding: 1rem;
   margin-bottom: 1rem;
   color: #eeff00;
@@ -235,7 +195,6 @@ button {
 /* ... your code here ... */
 .footer {
   background-color: #a574dd;
-  color: #eeff00;
   padding: 3rem;
   display: flex;
   align-items: center;
@@ -254,102 +213,7 @@ button {
     width: 100%;
   }
 }
-=======
-.header {
-
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  background-color: rgb(122, 122, 173);
-  color: white;
-  padding: 50px;
-
-}
-
-.header__image {
-
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-
-}
-
-.header__title {
-
-  text-align: center;
-  font-size: 50px;
-
-}
-
-.header__navigation {
-
-  justify-self: end; 
-
-}
-
-/* ### TODO ### Styles for Main Component */
-.main {
-
-  display: flex;
-  gap: 20px;
-  padding: 30px;
-
-}
-
-/* ### TODO ### Styles for Tagging component */
-.tagging {
-
-  background-color: gray;
-  padding: 20px;
-  border: 1px solid var(--border-color);
-
-}
-
-.tagging fieldset {
-
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-}
-
-/* ### TODO ### Styles for Discovery component */
-.discovery {
-
-  background-color: gray;
-  padding: 20px;
-  border: 1px solid var(--border-color);
-
-}
-
-/* ### TODO ### Styles for Footer Component */
-.footer {
-
-  background-color: rgb(122, 122, 173);
-  color: white;
-  padding: 105px;
-  text-align: center;
-
-}
-
-/* ### TODO ### Media Queries */
-.discovery__wrapper {
-
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-
-}
-
-@media (max-width: 700px) {
-
-   .discovery__wrapper {
-        grid-template-columns: 1fr;
-    }
-
-}
 
 #map { 
    height: 500px;
  }
->>>>>>> origin/master
