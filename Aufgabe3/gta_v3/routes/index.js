@@ -17,7 +17,7 @@ const router = express.Router();
  * The module "geotag" exports a class GeoTagStore. 
  * It represents geotags.
  * 
- * TODO: implement the module in the file "../models/geotag.js"
+ * TODO: implement the module in the file "../models/geotag.js" -----
  */
 // eslint-disable-next-line no-unused-vars
 const GeoTag = require('../models/geotag');
@@ -26,7 +26,7 @@ const GeoTag = require('../models/geotag');
  * The module "geotag-store" exports a class GeoTagStore. 
  * It provides an in-memory store for geotag objects.
  * 
- * TODO: implement the module in the file "../models/geotag-store.js"
+ * TODO: implement the module in the file "../models/geotag-store.js" ----
  */
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
@@ -40,7 +40,7 @@ const GeoTagStore = require('../models/geotag-store');
  * As response, the ejs-template is rendered without geotag objects.
  */
 
-// TODO: extend the following route example if necessary
+// TODO: extend the following route example if necessary ---------------
 router.get('/', (req, res) => {
   res.render('index', { taglist: [] })
 });
@@ -60,7 +60,7 @@ router.get('/', (req, res) => {
  * by radius around a given location.
  */
 
-// TODO: ... your code here ...
+// TODO: ... your code here ...-------------------------------------------
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -78,6 +78,6 @@ router.get('/', (req, res) => {
  * by radius and keyword.
  */
 
-// TODO: ... your code here ...
+// TODO: ... your code here ... ----------------------------------------
 
 module.exports = router;

@@ -11,7 +11,10 @@
  */
 class GeoTag {
 
-    // TODO: ... your code here ...
+    // TODO: ... your code here ... ----------------------------------------
+    constructor(){
+        
+    }
     
 }
 
