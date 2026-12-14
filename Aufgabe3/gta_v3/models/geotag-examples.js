@@ -11,6 +11,9 @@
  * TODO: populate your InMemoryGeoTagStore with these tags
  * 
  */
+
+const GeoTag = require('./geotag');
+
 class GeoTagExamples {
     /**
      * Provides some geoTag data
@@ -29,6 +32,13 @@ class GeoTagExamples {
             ['Building B', 49.016843, 8.391372, '#campus'],
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
+    }
+
+    static populateStore(store) {
+        for (const entry of GeoTagExamples.tagList) {
+            const geoTag = new GeoTag(entry[0], entry[1], entry[2], entry[3]);
+            store.addGeoTag(geoTag);
+        }
     }
 }
 
