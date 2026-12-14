@@ -22,6 +22,8 @@ const router = express.Router();
 // eslint-disable-next-line no-unused-vars
 const GeoTag = require('../models/geotag');
 
+const GeoTagExamples = require('../models/geotag-examples');
+
 /**
  * The module "geotag-store" exports a class GeoTagStore. 
  * It provides an in-memory store for geotag objects.
@@ -30,6 +32,10 @@ const GeoTag = require('../models/geotag');
  */
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
+
+const store = new GeoTagStore();
+
+GeoTagExamples.populate(store);
 
 /**
  * Route '/' for HTTP 'GET' requests.
@@ -42,7 +48,11 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', {
+    taglist: [],
+    latitude: '',
+    longitude: ''
+  })
 });
 
 /**
@@ -61,6 +71,32 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+
+  const newGeoTag = new GeoTag(
+    req.body.name,
+    Number(req.body.latitude),
+    Number(req.body.longitude),
+    req.body.hashtag
+  );
+
+  store.addGeoTag(newGeoTag);
+
+  console.log("Neuer GeoTag:", newGeoTag);
+
+  const taglist = store.getNearbyGeoTags(
+    newGeoTag.latitude,
+    newGeoTag.longitude,
+    100
+  );
+
+  console.log("Gefundene GeoTags:", taglist);
+
+  res.render('index', { taglist: taglist, latitude: newGeoTag.latitude, longitude: newGeoTag.longitude });
+});
+
+
+
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -79,5 +115,32 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+
+  const latitude = Number(req.body.latitude);
+  const longitude = Number(req.body.longitude);
+  const searchTerm = req.body.searchTerm;
+
+  let taglist;
+
+  if (searchTerm) {
+    taglist = store.searchNearbyGeoTags(
+      latitude,
+      longitude,
+      100,
+      searchTerm
+    );
+  } else {
+    taglist = store.getNearbyGeoTags(
+      latitude,
+      longitude,
+      100
+    );
+  }
+
+  res.render('index', { taglist: taglist, latitude: latitude, longitude: longitude });
+
+});
+
 
 module.exports = router;

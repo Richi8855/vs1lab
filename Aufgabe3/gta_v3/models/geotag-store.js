@@ -23,9 +23,60 @@
  * - The proximity constrained is the same as for 'getNearbyGeoTags'.
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
-class InMemoryGeoTagStore{
+class InMemoryGeoTagStore {
 
-    // TODO: ... your code here ...
+    #geotags = [];
+
+    addGeoTag(geotag) {
+
+        this.#geotags.push(geotag);
+
+    }
+
+    removeGeoTag(name) {
+
+        this.#geotags = this.#geotags.filter(geotag => geotag.name !== name);
+
+    }
+
+    calculateDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) *
+            Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+        return R * c;
+    }
+
+    getNearbyGeoTags(latitude, longitude, radius) {
+
+        return this.#geotags.filter(geotag => {
+            const distance = this.calculateDistance(
+                latitude,
+                longitude,
+                geotag.latitude,
+                geotag.longitude
+            );
+
+            return distance <= radius;
+        });
+
+    }
+
+    searchNearbyGeoTags(latitude, longitude, radius, keyword) {
+
+        const nearbyTags = this.getNearbyGeoTags(latitude, longitude, radius);
+
+        return nearbyTags.filter(geotag => geotag.name.includes(keyword) || geotag.hashtag.includes(keyword));
+
+    }
 
 }
 
