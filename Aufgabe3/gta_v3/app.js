@@ -43,6 +43,12 @@ app.use(express.urlencoded({ extended: false }));
  */
 
 // TODO: ... your code here ...
+// Configure path for static content.
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Set dedicated script for routing
+app.use('/', indexRouter);
+
 
 // Set dedicated script for routing
 app.use('/', indexRouter);
