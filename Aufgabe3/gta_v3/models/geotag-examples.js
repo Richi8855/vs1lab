@@ -30,6 +30,13 @@ class GeoTagExamples {
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
     }
+
+    static populateStore(store) {
+        for (const entry of this.tagList) {
+            const [name, lat, lon, ...hashtags] = entry;
+            store.addGeoTag(new GeoTag(name, lat, lon, hashtags));
+        }
+    }
 }
 
 module.exports = GeoTagExamples;

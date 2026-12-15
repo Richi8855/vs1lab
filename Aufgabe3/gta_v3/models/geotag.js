@@ -12,8 +12,17 @@
 class GeoTag {
 
     // TODO: ... your code here ... ----------------------------------------
-    constructor(){
+    constructor(name, lat, lon, hashtags = []){
+        this.name = name;
+        this.lat = lat;
+        this.lon = lon;
+        this.hashtags = hashtags;
         
+        /*
+        getGeoTag(){
+            return this.name, this.latitude, this.longitude;
+        }
+        */
     }
     
 }
